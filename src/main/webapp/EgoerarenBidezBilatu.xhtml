@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="primefaces">
+<f:view>
+<h:head>
+	<meta charset="UTF-8" />
+	<title>Egoeraren bidez eskaintzak bilatu</title>
+	<h:outputStylesheet library="css" name="style.css" />
+</h:head>
+<h:body>
+	<h:form id="egoeraForm">
+		<h3>Egoeraren bidez eskaintzak bilatu</h3>
+
+		<table>
+			<tr>
+				<td><h:outputLabel for="egoera" value="Egoera:" /></td>
+				<td>
+					<h:selectOneMenu id="egoera" value="#{egoeraBilatuBean.aukeratutakoEgoera}">
+						<f:selectItems value="#{egoeraBilatuBean.egoerak}"
+						               var="e"
+						               itemValue="#{e.balioa}"
+						               itemLabel="#{e.mota}" />
+					</h:selectOneMenu>
+				</td>
+				<td>
+					<h:commandButton value="Bilatu" action="#{egoeraBilatuBean.bilatu}" />
+				</td>
+			</tr>
+		</table>
+
+		<br />
+
+		<p:dataTable id="eskaintzaTaula"
+		             var="sale"
+		             value="#{egoeraBilatuBean.eskaintzak}"
+		             selectionMode="single"
+		             selection="#{egoeraBilatuBean.aukeratutakoEskaintza}"
+		             rowKey="#{sale.saleNumber}"
+		             emptyMessage="Ez da eskaintzarik aurkitu egoera horrekin.">
+
+			<p:ajax event="rowSelect" listener="#{egoeraBilatuBean.onRowSelect}" />
+
+			<p:column headerText="Titulua">
+				<h:outputText value="#{sale.title}" />
+			</p:column>
+
+			<p:column headerText="Deskribapena">
+				<h:outputText value="#{sale.description}" />
+			</p:column>
+
+			<p:column headerText="Prezioa (€)">
+				<h:outputText value="#{sale.price}" />
+			</p:column>
+
+			<p:column headerText="Data">
+				<h:outputText value="#{sale.publicationDate}">
+					<f:convertDateTime pattern="yyyy-MM-dd" />
+				</h:outputText>
+			</p:column>
+
+			<p:column headerText="Saltzailea">
+				<h:outputText value="#{sale.seller.name}" />
+			</p:column>
+		</p:dataTable>
+
+		<p>
+			<h:commandButton value="Atzera" action="hasiera" immediate="true" />
+		</p>
+	</h:form>
+</h:body>
+</f:view>
+</html>

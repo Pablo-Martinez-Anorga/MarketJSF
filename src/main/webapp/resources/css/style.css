@@ -1,0 +1,9 @@
+.boton {
+    font-size: 16px !important;
+    padding: 10px 20px !important;
+    color: white !important;
+    background-color: #007bff !important;
+    border: none !important;
+    border-radius: 4px !important;
+    cursor: pointer !important;
+}

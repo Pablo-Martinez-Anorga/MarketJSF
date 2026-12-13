@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<f:view>
+<h:head>
+	<meta charset="UTF-8" />
+	<title>Eskaintzaren Xehetasunak</title>
+	<h:outputStylesheet library="css" name="style.css" />
+</h:head>
+<h:body>
+	<h:form id="xehetasunakForm">
+		<h3>Eskaintzaren datuak</h3>
+
+		<h:panelGroup rendered="#{not empty egoeraBilatuBean.aukeratutakoEskaintza}">
+			<table>
+				<tr>
+					<td><strong>Titulua:</strong></td>
+					<td><h:outputText value="#{egoeraBilatuBean.aukeratutakoEskaintza.title}" /></td>
+				</tr>
+				<tr>
+					<td><strong>Deskribapena:</strong></td>
+					<td><h:outputText value="#{egoeraBilatuBean.aukeratutakoEskaintza.description}" /></td>
+				</tr>
+				<tr>
+					<td><strong>Egoera:</strong></td>
+					<td>
+						<h:outputText value="#{egoeraBilatuBean.getEgoeraIzena(egoeraBilatuBean.aukeratutakoEskaintza.status)}" />
+					</td>
+				</tr>
+				<tr>
+					<td><strong>Prezioa:</strong></td>
+					<td><h:outputText value="#{egoeraBilatuBean.aukeratutakoEskaintza.price} €" /></td>
+				</tr>
+				<tr>
+					<td><strong>Argitaratze data:</strong></td>
+					<td>
+						<h:outputText value="#{egoeraBilatuBean.aukeratutakoEskaintza.publicationDate}">
+							<f:convertDateTime pattern="yyyy-MM-dd" />
+						</h:outputText>
+					</td>
+				</tr>
+				<tr>
+					<td><strong>Saltzailea:</strong></td>
+					<td>
+						<h:outputText value="#{egoeraBilatuBean.aukeratutakoEskaintza.seller.name} (#{egoeraBilatuBean.aukeratutakoEskaintza.seller.email})" />
+					</td>
+				</tr>
+				<tr>
+					<td><strong>Irudia:</strong></td>
+					<td>
+						<h:panelGroup rendered="#{not empty egoeraBilatuBean.aukeratutakoEskaintza.file}">
+							<img src="#{egoeraBilatuBean.getIrudiaBase64(egoeraBilatuBean.aukeratutakoEskaintza.file)}"
+							     alt="#{egoeraBilatuBean.aukeratutakoEskaintza.title}"
+							     style="max-width: 250px; max-height: 250px; object-fit: contain;" />
+						</h:panelGroup>
+						<h:outputText value="Argazkirik ez"
+						              rendered="#{empty egoeraBilatuBean.aukeratutakoEskaintza.file}" />
+					</td>
+				</tr>
+			</table>
+		</h:panelGroup>
+
+		<h:panelGroup rendered="#{empty egoeraBilatuBean.aukeratutakoEskaintza}">
+			<p>Ez da eskaintzarik aukeratu.</p>
+		</h:panelGroup>
+
+		<p>
+			<h:commandButton value="Atzera" action="#{egoeraBilatuBean.atzera}" />
+			&#160;
+			<h:commandButton value="Hasiera" action="hasiera" />
+		</p>
+	</h:form>
+</h:body>
+</f:view>
+</html>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pageflow:Pageflow xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:pageflow="http://www.sybase.com/suade/pageflow" id="pf17954525812160" configfile="/proiekto/src/main/webapp/WEB-INF/faces-config.xml">
+  <nodes xsi:type="pageflow:PFPage" name="hasiera.xhtml" x="338" y="754" id="pf17954526392001" referenceLink="//@navigationRule.4/@navigationCase.0/@toViewId|" outlinks="pf17954526392002 pf17963708394910 pf17969744790900 pf17969744790901 pf17969744790902" inlinks="pf17963708394921 pf17963708394922 pf17969744790902 pf17969744790903 pf17969744790904" path="/hasiera.xhtml"/>
+  <nodes xsi:type="pageflow:PFPage" name="EskaintzaSortu.xhtml" x="122" y="178" id="pf17954526392003" referenceLink="//@navigationRule.3/@fromViewId|" outlinks="pf17963708394921" inlinks="pf17954526392002" path="/EskaintzaSortu.xhtml"/>
+  <nodes xsi:type="pageflow:PFPage" name="EskaintzakKontsultatu.xhtml" x="122" y="562" id="pf17963708394943" referenceLink="//@navigationRule.4/@fromViewId|" outlinks="pf17963708394922" inlinks="pf17963708394910" path="/EskaintzakKontsultatu.xhtml"/>
+  <nodes xsi:type="pageflow:PFPage" name="Login.xhtml" x="122" y="946" id="pf17969744790915" referenceLink="//@navigationRule.1/@fromViewId|" outlinks="pf17969744790903" inlinks="pf17969744790900" path="/Login.xhtml"/>
+  <nodes xsi:type="pageflow:PFPage" name="Erregistratu.xhtml" x="122" y="1330" id="pf17969744790916" referenceLink="//@navigationRule.2/@fromViewId|" outlinks="pf17969744790904" inlinks="pf17969744790901" path="/Erregistratu.xhtml"/>
+  <links id="pf17954526392002" target="pf17954526392003" source="pf17954526392001" outcome="sortu" redirect="true"/>
+  <links id="pf17963708394910" target="pf17963708394943" source="pf17954526392001" outcome="eskaintzakKontsultatu" redirect="true"/>
+  <links id="pf17963708394921" target="pf17954526392001" source="pf17954526392003" outcome="OK" redirect="true"/>
+  <links id="pf17963708394922" target="pf17954526392001" source="pf17963708394943" outcome="hasiera" redirect="true"/>
+  <links id="pf17969744790900" target="pf17969744790915" source="pf17954526392001" outcome="login" redirect="true"/>
+  <links id="pf17969744790901" target="pf17969744790916" source="pf17954526392001" outcome="erregistratu" redirect="true"/>
+  <links id="pf17969744790903" target="pf17954526392001" source="pf17969744790915" outcome="hasiera" redirect="true"/>
+  <links id="pf17969744790904" target="pf17954526392001" source="pf17969744790916" outcome="hasiera" redirect="true"/>
+  <links id="pf17969744790902" target="pf17954526392001" source="pf17954526392001" outcome="hasiera" redirect="true">
+    <bendPoints d1Height="-36" d2Height="-36"/>
+    <bendPoints d1Width="-64" d1Height="-36" d2Width="-64" d2Height="-36"/>
+    <bendPoints d1Width="-64" d2Width="-64"/>
+  </links>
+</pageflow:Pageflow>

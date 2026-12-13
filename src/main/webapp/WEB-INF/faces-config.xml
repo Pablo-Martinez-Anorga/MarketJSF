@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<faces-config
+ xmlns="https://jakarta.ee/xml/ns/jakartaee"
+ xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+https://jakarta.ee/xml/ns/jakartaee/web-facesconfig_3_0.xsd"
+ version="3.0">
+
+	<navigation-rule>
+		<from-view-id>/hasiera.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>login</from-outcome>
+			<to-view-id>/Login.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>erregistratu</from-outcome>
+			<to-view-id>/Erregistratu.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>sortu</from-outcome>
+			<to-view-id>/EskaintzaSortu.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>eskaintzakKontsultatu</from-outcome>
+			<to-view-id>/EskaintzakKontsultatu.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>egoeraBilatu</from-outcome>
+			<to-view-id>/EgoerarenBidezBilatu.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>hasiera</from-outcome>
+			<to-view-id>/hasiera.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+	</navigation-rule>
+
+	<navigation-rule>
+		<from-view-id>/EgoerarenBidezBilatu.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>xehetasunak</from-outcome>
+			<to-view-id>/EskaintzaXehetasunak.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>hasiera</from-outcome>
+			<to-view-id>/hasiera.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+	</navigation-rule>
+
+	<navigation-rule>
+		<from-view-id>/EskaintzaXehetasunak.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>atzera</from-outcome>
+			<to-view-id>/EgoerarenBidezBilatu.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>hasiera</from-outcome>
+			<to-view-id>/hasiera.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+	</navigation-rule>
+
+	<navigation-rule>
+		<from-view-id>/Login.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>hasiera</from-outcome>
+			<to-view-id>/hasiera.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+	</navigation-rule>
+
+	<navigation-rule>
+		<from-view-id>/Erregistratu.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>hasiera</from-outcome>
+			<to-view-id>/hasiera.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+	</navigation-rule>
+
+	<navigation-rule>
+		<from-view-id>/EskaintzaSortu.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>OK</from-outcome>
+			<to-view-id>/hasiera.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+	</navigation-rule>
+
+	<navigation-rule>
+		<from-view-id>/EskaintzakKontsultatu.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>hasiera</from-outcome>
+			<to-view-id>/hasiera.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+	</navigation-rule>
+
+</faces-config>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Market JSF - Hasiera</title>
+    <h:outputStylesheet library="css" name="style.css" />
+</h:head>
+<h:body>
+    <h:form>
+        <h2>Market JSF</h2>
+        <h:messages style="color:red" />
+
+        <h:panelGroup rendered="#{loginBean.loggedIn}">
+            <p>
+                <strong>Kaixo, #{loginBean.loggedSeller.name}</strong> (#{loginBean.loggedSeller.email})
+            </p>
+        </h:panelGroup>
+
+        <p>
+            <h:commandButton value="Saioa Hasi" action="login" rendered="#{not loginBean.loggedIn}" />
+        </p>
+
+        <p>
+            <h:commandButton value="Erregistratu" action="erregistratu" rendered="#{not loginBean.loggedIn}" />
+        </p>
+
+        <p>
+            <h:commandButton value="Eskaintza Sortu" action="sortu" rendered="#{loginBean.loggedIn}" />
+        </p>
+
+        <p>
+            <h:commandButton value="Eskaintzak Kontsultatu" action="eskaintzakKontsultatu" />
+        </p>
+
+        <p>
+            <h:commandButton value="Egoeraren bidez eskaintzak bilatu" action="egoeraBilatu" />
+        </p>
+
+        <p>
+            <h:commandButton value="Saioa Itxi" action="#{loginBean.logout}" rendered="#{loginBean.loggedIn}" />
+        </p>
+    </h:form>
+</h:body>
+</html>

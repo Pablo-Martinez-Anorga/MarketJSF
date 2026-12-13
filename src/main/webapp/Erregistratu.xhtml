@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<f:view>
+<h:head>
+	<meta charset="UTF-8" />
+	<title>Erregistratu</title>
+	<h:outputStylesheet library="css" name="style.css" />
+</h:head>
+<h:body>
+	<h:form id="registerForm">
+		<h3>Erregistratu</h3>
+
+		<table>
+			<tr>
+				<td><h:outputLabel for="name" value="Izena:" /></td>
+				<td>
+					<h:inputText id="name" value="#{registerBean.name}" required="true"
+					             requiredMessage="Izena derrigorrezkoa da." />
+				</td>
+			</tr>
+			<tr>
+				<td><h:outputLabel for="email" value="Emaila:" /></td>
+				<td>
+					<h:inputText id="email" value="#{registerBean.email}" required="true"
+					             requiredMessage="Emaila derrigorrezkoa da." />
+				</td>
+			</tr>
+			<tr>
+				<td><h:outputLabel for="password" value="Pasahitza:" /></td>
+				<td>
+					<h:inputSecret id="password" value="#{registerBean.password}" required="true"
+					               requiredMessage="Pasahitza derrigorrezkoa da." />
+				</td>
+			</tr>
+			<tr>
+				<td><h:outputLabel for="confirmPassword" value="Pasahitza errepikatu:" /></td>
+				<td>
+					<h:inputSecret id="confirmPassword" value="#{registerBean.confirmPassword}" required="true"
+					               requiredMessage="Pasahitza berriz sartu behar duzu." />
+				</td>
+			</tr>
+		</table>
+
+		<p>
+			<h:commandButton value="Erregistratu" action="#{registerBean.register}" />
+			&#160;
+			<h:commandButton value="Atzera" action="hasiera" immediate="true" />
+		</p>
+
+		<h:messages style="color:red" />
+	</h:form>
+</h:body>
+</f:view>
+</html>
